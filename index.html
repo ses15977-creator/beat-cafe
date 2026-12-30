@@ -12,9 +12,7 @@ await db.collection('reservations').doc(n).set({phone:n,privacy:true,age:true,ma
 const result={message:'사전예약이 완료되었습니다.'};$('termsTitle').textContent='사전예약 접수 완료';$('termsText').textContent=result.message+'\n\n전용테마 게임플레이권 5장 · 지급 일정 추후 안내';$('termsDialog').showModal();e.target.reset();$('all').indeterminate=false}catch(err){$('error').textContent='접수를 확인하지 못했습니다. 기존 신청 여부와 접수 기간을 확인해주세요.'}finally{btn.disabled=!config.open}});
 let config={open:false};const submit=$('form').querySelector('[type=submit]');submit.disabled=true;let auth,db;
 async function connect(){
-const r=await fetch('./firebase/web.json',{cache:'no-store'});
-if(!r.ok)throw Error();
-const web=await r.json();
+const web={"apiKey":"AIzaSyDtAM_GDo0dZRdvojNp84TCUqjaN9u-2co","authDomain":"beat-cafe.firebaseapp.com","projectId":"beat-cafe","appId":"1:708130846816:web:d600cf0e124bc8c860eb05"};
 if(!web.projectId||!web.apiKey||!web.appId)throw Error();
 for(const name of ['app','auth','firestore'])await new Promise((resolve,reject)=>{
 const tag=document.createElement('script');tag.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-'+name+'-compat.js';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)});
