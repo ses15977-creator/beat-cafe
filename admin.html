@@ -17,9 +17,7 @@ const snap=await db.collection('reservations').orderBy('createdAt','desc').get({
 rows=snap.docs.map(d=>d.data());draw();for(const el of [refresh,search,filter,all,ads])el.disabled=false;
 notice.textContent='총 '+rows.length+'건 · 광고 문자 대상은 두 항목 모두 동의한 최근 365일 신청자입니다.'}
 async function start(){
-const r=await fetch('./firebase/web.json',{cache:'no-store'});
-if(!r.ok)throw Error();
-const web=await r.json();
+const web={"apiKey":"AIzaSyDtAM_GDo0dZRdvojNp84TCUqjaN9u-2co","authDomain":"beat-cafe.firebaseapp.com","projectId":"beat-cafe","appId":"1:708130846816:web:d600cf0e124bc8c860eb05"};
 if(!web.projectId||!web.apiKey||!web.appId)throw Error();
 for(const name of ['app','auth','firestore'])await new Promise((resolve,reject)=>{
 const tag=document.createElement('script');tag.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-'+name+'-compat.js';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)});
