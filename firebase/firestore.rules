@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.uid == 'REPLACE_WITH_BEAT_CAFE_ADMIN_UID';
+    }
+    function registrationOpen() {
+      return exists(/databases/$(database)/documents/settings/public)
+        && get(/databases/$(database)/documents/settings/public).data.open == true;
+    }
+    match /settings/public {
+      allow get: if true;
+      allow list, write: if false;
+    }
+    match /reservations/{phone} {
+      allow create: if registrationOpen()
+        && request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && request.resource.data.keys().hasOnly(['phone','privacy','age','marketing','sms','consentVersion','createdAt','rewardSent'])
+        && request.resource.data.keys().hasAll(['phone','privacy','age','marketing','sms','consentVersion','createdAt','rewardSent'])
+        && phone.matches('^010[0-9]{8}$')
+        && request.resource.data.phone == phone
+        && request.resource.data.privacy == true
+        && request.resource.data.age == true
+        && request.resource.data.marketing is bool
+        && request.resource.data.sms is bool
+        && request.resource.data.consentVersion == get(/databases/$(database)/documents/settings/public).data.consentVersion
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.rewardSent == false;
+      allow get, list, delete: if admin();
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rewardSent'])
+        && request.resource.data.rewardSent is bool;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
