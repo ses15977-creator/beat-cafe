@@ -1,21 +1,92 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEAT CAFE ADMIN</title><meta name="robots" content="noindex,nofollow"><style>*{box-sizing:border-box}body{margin:0;background:#100d19;color:#f9f4ff;font:14px system-ui,sans-serif}header{padding:22px 5%;background:#21182a;border-bottom:1px solid #392d42;display:flex;justify-content:space-between;align-items:center}header b{font-size:23px;font-style:italic;color:#f6add1}header small{display:block;font-size:11px;letter-spacing:2px;color:#b8a4c2}main{max-width:1100px;margin:auto;padding:28px 18px}h1{font-size:24px}a{color:#f6add1}button,input,select{font:inherit;color:inherit;border:1px solid #5a4766;background:#211a2b;border-radius:9px;padding:12px}button:disabled,input:disabled,select:disabled{opacity:.55}button.primary{background:#f0a6cf;color:#241226;border:0;font-weight:bold}.panel,.metric{background:#20192b;border:1px solid #3f314a;border-radius:14px;padding:18px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.metric span{color:#b9a8c5;font-size:12px}.metric strong{display:block;font-size:30px;color:#ffd49e;margin-top:7px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.toolbar input{flex:1;min-width:140px}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:13px 10px;border-bottom:1px solid #42354c;text-align:left}th{font-size:12px;color:#c4b2d0}.muted{color:#a99bb4;line-height:1.7}.scroll{overflow:auto}.notice{padding:12px;border:1px solid #75536e;border-radius:10px;color:#ffc2dd;background:#302038}.login{max-width:420px;margin:18px 0}.login input,.login button{display:block;width:100%;margin:8px 0}@media(max-width:650px){.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:13px}}</style></head><body><header><b>BEAT CAFE<small>ADMIN CENTER</small></b><a href="./">사전예약 페이지</a></header><main><p class="notice">관리자 인증 연결 중…</p><section class="panel login"><h1>관리자 로그인</h1><label for="username">관리자 아이디</label><input id="username" type="text" value="admin" autocomplete="username" readonly><label for="password">관리자 비밀번호</label><input id="password" type="password" autocomplete="current-password" disabled placeholder="서버 연결 준비 중"><button class="primary" disabled>로그인</button></section><h1>사전예약 현황</h1><div class="metrics"><div class="metric"><span>전체 사전예약</span><strong>—</strong></div><div class="metric"><span>마케팅 활용 동의</span><strong>—</strong></div><div class="metric"><span>광고 문자 발송 가능</span><strong>—</strong></div><div class="metric"><span>보상 지급 완료</span><strong>—</strong></div></div><section class="panel"><div class="toolbar"><input type="search" disabled placeholder="휴대폰 번호 검색"><select disabled><option>전체</option></select><button disabled>새로고침</button><button class="primary" disabled>전체 CSV</button><button disabled>마케팅 동의 CSV</button></div><div class="scroll"><table><thead><tr><th>번호</th><th>휴대폰</th><th>예약 일시</th><th>마케팅 동의</th><th>문자 동의</th><th>보상 상태</th></tr></thead><tbody><tr><td colspan="6" class="muted">서버 연결 후 관리자 로그인을 해야 조회할 수 있습니다.</td></tr></tbody></table></div></section></main><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEAT CAFE ADMIN</title><meta name="robots" content="noindex,nofollow"><style>*{box-sizing:border-box}body{margin:0;background:#100d19;color:#f9f4ff;font:14px system-ui,sans-serif}header{padding:22px 5%;background:#21182a;border-bottom:1px solid #392d42;display:flex;justify-content:space-between;align-items:center}header b{font-size:23px;font-style:italic;color:#f6add1}header small{display:block;font-size:11px;letter-spacing:2px;color:#b8a4c2}main{max-width:1100px;margin:auto;padding:28px 18px}h1{font-size:24px}a{color:#f6add1}button,input,select{font:inherit;color:inherit;border:1px solid #5a4766;background:#211a2b;border-radius:9px;padding:12px}button:disabled,input:disabled,select:disabled{opacity:.55}button.primary{background:#f0a6cf;color:#241226;border:0;font-weight:bold}.panel,.metric{background:#20192b;border:1px solid #3f314a;border-radius:14px;padding:18px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.metric span{color:#b9a8c5;font-size:12px}.metric strong{display:block;font-size:30px;color:#ffd49e;margin-top:7px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.toolbar input{flex:1;min-width:140px}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:13px 10px;border-bottom:1px solid #42354c;text-align:left}th{font-size:12px;color:#c4b2d0}.muted{color:#a99bb4;line-height:1.7}.scroll{overflow:auto}.notice{padding:12px;border:1px solid #75536e;border-radius:10px;color:#ffc2dd;background:#302038}.login{max-width:420px;margin:18px 0}.login input,.login button{display:block;width:100%;margin:8px 0}@media(max-width:650px){.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:13px}}.duplicate-tag{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;background:#453246;color:#ffd294;font-size:11px;font-weight:700}.row-delete{color:#ffbfce;padding:6px 9px;background:#372332;cursor:pointer}.row-delete:disabled{cursor:default}.duplicates-note{margin:0 0 12px}.toolbar select{max-width:100%}
+</style></head><body><header><b>BEAT CAFE<small>ADMIN CENTER</small></b><a href="./">사전예약 페이지</a></header><main><p class="notice">관리자 인증 연결 중…</p><section class="panel login"><h1>관리자 로그인</h1><label for="username">관리자 아이디</label><input id="username" type="text" value="admin" autocomplete="username" readonly><label for="password">관리자 비밀번호</label><input id="password" type="password" autocomplete="current-password" disabled placeholder="서버 연결 준비 중"><button class="primary" disabled>로그인</button></section><h1>사전예약 현황</h1><div class="metrics"><div class="metric"><span>전체 사전예약</span><strong>—</strong></div><div class="metric"><span>마케팅 활용 동의</span><strong>—</strong></div><div class="metric"><span>광고 문자 발송 가능</span><strong>—</strong></div><div class="metric"><span>보상 지급 완료</span><strong>—</strong></div></div><section class="panel"><div class="toolbar"><input type="search" disabled placeholder="휴대폰 번호 검색"><select disabled aria-label="예약 목록 필터"><option>전체</option></select><button disabled>새로고침</button><button class="primary" disabled>전체 CSV</button><button disabled>마케팅 동의 CSV</button></div><p class="muted duplicates-note" id="dupStatus" role="status"></p><div class="scroll"><table><thead><tr><th>번호</th><th>휴대폰</th><th>예약 일시</th><th>마케팅 동의</th><th>문자 동의</th><th>보상 상태</th><th>관리</th></tr></thead><tbody><tr><td colspan="7" class="muted">서버 연결 후 관리자 로그인을 해야 조회할 수 있습니다.</td></tr></tbody></table></div></section></main><script>
 const q=s=>document.querySelector(s), notice=q('.notice'),pw=q('#password'),login=q('.login button'), [refresh,all,ads]=document.querySelectorAll('.toolbar button'),search=q('[type=search]'),filter=q('select');
-let auth,db,rows=[];
-filter.innerHTML='<option>전체</option><option>마케팅 동의</option><option>광고 문자 가능</option><option>보상 미지급</option>';
-const eligible=r=>r.marketing&&r.sms&&r.createdAt.toMillis()>Date.now()-365*86400000;
-const values=r=>[r.phone,r.createdAt.toDate().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),r.marketing?'동의':'미동의',r.sms?'동의':'미동의',r.rewardSent?'완료':'대기'];
+let auth,db,rows=[],working=false;
+const dupStatus=q('#dupStatus');
+filter.innerHTML='<option value="all">전체</option><option value="marketing">마케팅 동의</option><option value="ads">광고 문자 가능</option><option value="pending">보상 미지급</option><option value="duplicates">중복 번호만</option>';
+function normalizedPhone(value){
+  const digits=String(value??'').replace(/\D/g,'').replace(/^8210(?=\d{8}$)/,'010');
+  return /^010\d{8}$/.test(digits)?digits:'';
+}
+const time=r=>r.createdAt?.toMillis?.()??0;
+const eligible=r=>r.marketing&&r.sms&&time(r)>Date.now()-365*86400000;
+const values=r=>[r.phone??'',time(r)?new Date(time(r)).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'—',r.marketing?'동의':'미동의',r.sms?'동의':'미동의',r.rewardSent?'완료':'대기'];
+function countPhones(data){
+  const counts=new Map();
+  for(const row of data)if(row.normalized)counts.set(row.normalized,(counts.get(row.normalized)??0)+1);
+  return counts;
+}
 function draw(){
-const body=q('tbody');body.replaceChildren();
-document.querySelectorAll('.metric strong').forEach((el,i)=>el.textContent=[rows.length,rows.filter(r=>r.marketing).length,rows.filter(eligible).length,rows.filter(r=>r.rewardSent).length][i]);
-rows.filter(r=>r.phone.includes(search.value.replace(/\D/g,''))&&[true,r.marketing,eligible(r),!r.rewardSent][filter.selectedIndex]).forEach((r,i)=>{const tr=body.insertRow();for(const v of [i+1,...values(r)])tr.insertCell().textContent=v});
-if(!body.rows.length){const cell=body.insertRow().insertCell();cell.colSpan=6;cell.textContent='조회 결과가 없습니다.'}}
+  const counts=countPhones(rows);
+  const dups=[...counts.values()].filter(count=>count>1);
+  dupStatus.textContent=auth?.currentUser?'중복 전화번호 '+dups.length+'개 · 중복으로 추가된 기록 '+dups.reduce((sum,count)=>sum+count-1,0)+'건':'';
+  const body=q('tbody');body.replaceChildren();
+  document.querySelectorAll('.metric strong').forEach((el,i)=>el.textContent=[rows.length,rows.filter(r=>r.marketing).length,rows.filter(eligible).length,rows.filter(r=>r.rewardSent).length][i]);
+  const query=search.value.replace(/\D/g,'');
+  rows.filter(row=>{
+    if(!String(row.phone??'').replace(/\D/g,'').includes(query)&&!row.normalized.includes(query))return false;
+    const filtered={all:true,marketing:row.marketing,ads:eligible(row),pending:!row.rewardSent,duplicates:counts.get(row.normalized)>1};
+    return filtered[filter.value];
+  }).forEach((row,index)=>{
+    const tr=body.insertRow();
+    for(const value of [index+1,...values(row)])tr.insertCell().textContent=value;
+    const duplicate=counts.get(row.normalized)>1;
+    const primary=duplicate&&row.id===row.normalized;
+    if(duplicate){
+      const badge=document.createElement('span');
+      badge.className='duplicate-tag';
+      badge.textContent='중복 '+counts.get(row.normalized)+'건'+(primary?' · 기준 기록':'');
+      tr.cells[1].append(badge);
+    }
+    const action=document.createElement('button');
+    action.type='button';
+    action.className='row-delete';
+    action.textContent='삭제';
+    action.disabled=working||primary;
+    if(primary)action.title='같은 번호의 추가 기록을 먼저 확인하세요.';
+    action.addEventListener('click',()=>removeReservation(row));
+    tr.insertCell().append(action);
+  });
+  if(!body.rows.length){const cell=body.insertRow().insertCell();cell.colSpan=7;cell.textContent='조회 결과가 없습니다.'}
+}
 function csv(data){
-const a=document.createElement('a');a.download='beat-cafe.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF휴대폰,예약일시,마케팅,문자,보상\r\n'+data.map(r=>values(r).map(v=>'"'+v+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+  const escape=value=>'"'+String(value).replace(/"/g,'""')+'"';
+  const lines=['휴대폰,예약일시,마케팅,문자,보상',...data.map(row=>values(row).map(escape).join(','))].join('\r\n');
+  const a=document.createElement('a');
+  a.download='beat-cafe.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines],{type:'text/csv;charset=utf-8'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 async function read(){
-rows=[];draw();all.disabled=ads.disabled=true;
-const snap=await db.collection('reservations').orderBy('createdAt','desc').get({source:'server'});
-rows=snap.docs.map(d=>d.data());draw();for(const el of [refresh,search,filter,all,ads])el.disabled=false;
-notice.textContent='총 '+rows.length+'건 · 광고 문자 대상은 두 항목 모두 동의한 최근 365일 신청자입니다.'}
+  const snap=await db.collection('reservations').get({source:'server'});
+  rows=snap.docs.map(doc=>{
+    const data=doc.data();
+    return {...data,id:doc.id,ref:doc.ref,normalized:normalizedPhone(data.phone)};
+  }).sort((a,b)=>time(b)-time(a));
+  for(const el of [refresh,search,filter,all,ads])el.disabled=false;
+  notice.textContent='총 '+rows.length+'건 · 광고 문자 대상은 두 항목 모두 동의한 최근 365일 신청자입니다.';
+  draw();
+}
+async function removeReservation(row){
+  if(!auth?.currentUser||working)return;
+  const last=String(row.phone??'').replace(/\D/g,'').slice(-4);
+  const warning=row.rewardSent?'\n이미 보상이 지급된 기록입니다.':'';
+  if(!window.confirm('휴대폰 끝번호 '+last+'의 선택한 사전예약 기록 1건을 삭제할까요?'+warning))return;
+  working=true;refresh.disabled=true;draw();
+  try{
+    const removed=await db.runTransaction(async transaction=>{
+      const current=await transaction.get(row.ref);
+      if(!current.exists)return false;
+      const data=current.data();
+      if(data.phone!==row.phone||time(data)!==time(row)||data.marketing!==row.marketing||data.sms!==row.sms||data.rewardSent!==row.rewardSent)throw new Error('record-changed');
+      transaction.delete(row.ref);
+      return true;
+    });
+    try{await read();notice.textContent=removed?'선택한 예약 기록 1건을 삭제했습니다.':'이미 삭제된 예약 기록입니다.';}
+    catch{rows=rows.filter(item=>item.id!==row.id);notice.textContent='삭제를 확인했습니다. 전체 목록은 새로고침으로 다시 확인하세요.';}
+  }catch(error){
+    notice.textContent=error.message==='record-changed'?'기록이 변경되었습니다. 새로고침한 뒤 다시 확인하세요.':'삭제를 완료하지 못했습니다. 관리자 권한과 네트워크를 확인하세요.';
+  }finally{working=false;refresh.disabled=false;draw();}
+}
 async function start(){
 const web={"apiKey":"AIzaSyDtAM_GDo0dZRdvojNp84TCUqjaN9u-2co","authDomain":"beat-cafe.firebaseapp.com","projectId":"beat-cafe","appId":"1:708130846816:web:d600cf0e124bc8c860eb05"};
 if(!web.projectId||!web.apiKey||!web.appId)throw Error();
@@ -29,5 +100,5 @@ login.onclick=async()=>{login.disabled=true;try{
 if(auth.currentUser){await auth.signOut();location.reload();return}
 await auth.signInWithEmailAndPassword('admin@'+web.projectId+'.firebaseapp.com',pw.value);await read();login.textContent='로그아웃';pw.disabled=true
 }catch{await auth.signOut();notice.textContent='로그인 또는 조회 권한을 확인해주세요.'}finally{pw.value='';login.disabled=false}}}
-search.oninput=filter.onchange=draw;refresh.onclick=()=>read().catch(()=>location.reload());all.onclick=()=>csv(rows);ads.textContent='광고 문자 대상 CSV';ads.onclick=()=>csv(rows.filter(eligible));start().catch(()=>notice.textContent='관리자 로그인 준비 중 · Firebase 설정이 필요합니다.');
+search.oninput=filter.onchange=draw;refresh.onclick=()=>{if(!working)read().catch(()=>{notice.textContent='목록을 새로 불러오지 못했습니다. 다시 시도해주세요.';});};all.onclick=()=>csv(rows);ads.textContent='광고 문자 대상 CSV';ads.onclick=()=>csv(rows.filter(eligible));start().catch(()=>notice.textContent='관리자 로그인 준비 중 · Firebase 설정이 필요합니다.');
 </script></body></html>
