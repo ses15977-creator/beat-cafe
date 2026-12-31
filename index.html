@@ -249,7 +249,6 @@ body.hero-visible .bottom{visibility:hidden}
       <h2 id="eventPromoTitle">15초 비트카페 홍보영상</h2>
       <p>피버 플레이와 2027 새해 전용 테마를 만나보세요.</p>
       <div class="campaign-action">
-        <button type="button" class="motionBtn" id="openPromo" aria-haspopup="dialog">▶ 소리와 함께 크게 보기</button>
         <a class="motionBtn" href="https://www.instagram.com/reel/DhmdhFOx9I_/?avpt=cTRvODIyY3o3MXdy" target="_blank" rel="noopener noreferrer">공식 인스타그램에서 좋아요 ↗</a>
       </div>
     </div>
@@ -326,8 +325,6 @@ function openVideo(title,source){
   player.play().catch(()=>{});
 }
 $('themePreview').onclick=()=>openVideo('2027 새해 전용 테마',demo.src);
-const openPromo=()=>openVideo('비트카페 사전예약 홍보 영상','prereg-media/BeatCafe_Preorder_30_Short.mp4?v=theme-2027');
-$('openPromo').addEventListener('click',openPromo);
 $('videoDialog').addEventListener('close',()=>{$('video').pause();$('video').removeAttribute('src');$('video').load();syncFilms()});
 const form=$('form');
 const submit=form.querySelector('[type=submit]');
