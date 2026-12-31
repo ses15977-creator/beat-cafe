@@ -211,6 +211,12 @@ body.hero-visible .bottom{visibility:hidden}
   }
   showLandingTop();
   window.addEventListener('pageshow',event=>{if(event.persisted)showLandingTop()});
+  window.addEventListener('load',()=>{
+    if(new URLSearchParams(location.search).get('watch')==='trailer'){
+      const trailer=document.getElementById('event-promo');
+      if(trailer)trailer.scrollIntoView({behavior:'instant'});
+    }
+  },{once:true});
 </script>
 </head><body class="hero-visible"><header class="hero landing-hero"><div class="wrap">
 <nav class="nav"><a class="brand" href="#">BEAT<span>CAFE</span></a><div class="nav-actions"><button type="button" class="motionBtn music-toggle" aria-pressed="false">♫ VIBE CHECK 켜기</button><a href="#reserve">사전예약</a></div></nav>
@@ -276,6 +282,7 @@ body.hero-visible .bottom{visibility:hidden}
       <a class="motionBtn" href="https://cafe.naver.com/ca-fe/cafes/31841236/menus/6/articles/write?boardType=L" target="_blank" rel="noopener">회원 인증글 쓰기 ↗</a>
       <a class="motionBtn" href="https://cafe.naver.com/beatcafeofficial" target="_blank" rel="noopener">공식 카페 가입 ↗</a>
       <a class="motionBtn" href="https://cafe.naver.com/ca-fe/cafes/31841236/articles/3?menuid=4&amp;boardtype=L" target="_blank" rel="noopener">이벤트 공지 ↗</a>
+      <a class="motionBtn" href="https://looprise.co.kr/beat-cafe/event/">이벤트 참여 안내 및 공유 ↗</a>
     </div>
     <p class="share-status" role="status"></p><input class="share-copy" aria-label="공유할 사전예약 링크" type="url" readonly hidden>
   </div></div>

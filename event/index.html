@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160e22">
+  <title>비트카페 | 홍보영상 공유 이벤트 참여</title>
+  <meta name="description" content="비트카페 15초 홍보영상을 공유하고 공식 카페에 인증글을 남겨주세요.">
+  <link rel="canonical" href="https://looprise.co.kr/beat-cafe/event/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="비트카페 | 홍보영상 공유 이벤트 참여">
+  <meta property="og:description" content="15초 홍보영상을 공유하고 공식 카페에 인증하세요. 인증 전원 전용 노트, 추첨 20명에게 Google Play 기프트카드 1만원권을 드립니다.">
+  <meta property="og:url" content="https://looprise.co.kr/beat-cafe/event/">
+  <meta property="og:image" content="https://looprise.co.kr/beat-cafe/prereg-media/beat-cafe-share-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans KR',sans-serif;background:radial-gradient(ellipse at 65% 0,#51304f,#160e22 52%);color:#fff3f9;line-height:1.65}
+    main{max-width:820px;margin:auto;padding:clamp(20px,5vw,56px);min-height:100svh}a{color:inherit}
+    .back{display:inline-flex;align-items:center;min-height:42px;color:#f7c3df;text-underline-offset:4px}
+    h1{font-size:clamp(30px,6vw,48px);line-height:1.19;margin:19px 0 12px;word-break:keep-all}h2{font-size:21px;margin:30px 0 9px}p,li{word-break:keep-all}
+    ol{padding-inline-start:1.35em}li+li{margin-top:9px}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+    .button{display:inline-flex;min-height:46px;align-items:center;padding:8px 15px;font:inherit;font-size:14px;font-weight:850;border:1px solid #f6b8de5e;border-radius:11px;background:#32243f;color:#fff3f9;text-decoration:none;cursor:pointer}
+    .primary{background:#ffd3e6;color:#261329;border-color:#ffd3e6}.share{background:#fee500;border-color:#fee500;color:#221706}
+    .button:focus-visible,.back:focus-visible{outline:3px solid #8cf3e2;outline-offset:3px}
+    .example{margin:10px 0 0;width:min(100%,505px)}.example img{display:block;width:100%;height:auto;border:1px solid #df8db45e;border-radius:16px}
+    .example a{display:inline-block;margin-top:9px;color:#f5c0dc}.status{min-height:1.5em;color:#ffe5a9;margin:7px 0 0}input{width:min(100%,410px);padding:9px 11px;border:1px solid #e4acce;border-radius:7px;background:#30213b;color:white;font:inherit}
+    @media(max-width:390px){.buttons .button{flex:1 1 auto;justify-content:center}}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="https://looprise.co.kr/beat-cafe/">← 비트카페 사전예약</a>
+    <h1>비트카페 홍보영상 공유 이벤트</h1>
+    <p>정식 출시 전까지 참여할 수 있어요. 카페 계정당 1회 응모할 수 있습니다.</p>
+    <ol>
+      <li><a href="https://looprise.co.kr/beat-cafe/?watch=trailer">15초 홍보영상</a>을 확인하고 공식 사전예약 링크를 카카오톡이나 SNS에 공유하세요.</li>
+      <li>공식 카페 <strong>이벤트 참여</strong> 게시판에 공유한 곳과 게시물 링크 또는 공유 화면 캡처 한 장을 올려주세요.</li>
+      <li>캡처에는 사전예약 링크를 남기고, 상대 이름·프로필·연락처·대화 내용은 가려 주세요.</li>
+    </ol>
+    <p>인증 완료 전원에게 정식 오픈 시 <strong>원형 좋아요 전용 노트 변경 아이템</strong>을 드립니다. 인증 완료자 중 <strong>20명</strong>에게는 <strong>Google Play 기프트카드 1만원권</strong>을 추첨으로 드립니다.</p>
+    <div class="buttons">
+      <a class="button primary" href="https://cafe.naver.com/ca-fe/cafes/31841236/menus/6/articles/write?boardType=L" target="_blank" rel="noopener">카페에 인증글 쓰기 ↗</a>
+      <a class="button" href="https://cafe.naver.com/beatcafeofficial" target="_blank" rel="noopener">공식 카페 가입 ↗</a>
+      <button class="button share" type="button" id="share">이벤트 링크 공유</button>
+    </div>
+    <p class="status" role="status" id="status"></p>
+    <input id="manual" type="url" value="https://looprise.co.kr/beat-cafe/event/" aria-label="공유할 이벤트 참여 주소" readonly hidden>
+    <h2>공유 인증 예시</h2>
+    <figure class="example">
+      <img src="/beat-cafe/prereg-media/BeatCafe_Event_Share_Example.png" width="1050" height="1313" loading="lazy" alt="카카오톡 공유 예시. 비트카페 영상 썸네일과 루프라이즈 사전예약 주소가 보이게 캡처하고, 공식 카페 이벤트 참여 게시판에 첨부합니다.">
+      <a href="/beat-cafe/prereg-media/BeatCafe_Event_Share_Example.png" download>인증 예시 이미지 다운로드</a>
+    </figure>
+  </main>
+  <script>
+    const url='https://looprise.co.kr/beat-cafe/event/';
+    const title='비트카페 홍보영상 공유 이벤트';
+    const text='비트카페 15초 홍보영상 공유하고 공식 카페에 참여 인증을 남겨보세요!';
+    const share=document.getElementById('share');
+    const status=document.getElementById('status');
+    const manual=document.getElementById('manual');
+    share.addEventListener('click',async()=>{
+      try{if(navigator.share){await navigator.share({title,text,url});return;}}
+      catch(error){if(error.name==='AbortError')return;}
+      try{await navigator.clipboard.writeText(text+'\n'+url);status.textContent='이벤트 링크를 복사했어요.';}
+      catch{manual.hidden=false;manual.select();status.textContent='아래 이벤트 링크를 복사해 공유하세요.';}
+    });
+  </script>
+</body>
+</html>
